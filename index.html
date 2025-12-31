@@ -1,0 +1,3021 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Sosmed Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c2461, #1e3799, #000000);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 15px;
+            width: 100%;
+        }
+
+        /* Header Styles */
+        header {
+            text-align: center;
+            padding: 20px 0 15px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 8px rgba(0, 195, 255, 0.7);
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Video Section */
+        .video-section {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+        }
+
+        .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: #000;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .welcome-text {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 8px rgba(0, 195, 255, 0.7);
+            color: #00c6ff;
+        }
+
+        .btn-open-menu {
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 114, 255, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-open-menu:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(0, 114, 255, 0.6);
+        }
+
+        /* Social Menu Styles */
+        .social-menu {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            margin: 25px auto 40px;
+            max-width: 700px;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.5s ease;
+        }
+
+        .social-menu.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .social-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+        }
+
+        .social-icon {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .social-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .social-desc {
+            color: #a5b1c2;
+            font-size: 0.8rem;
+        }
+
+        /* Instagram */
+        .instagram {
+            color: #e4405f;
+        }
+
+        /* WhatsApp */
+        .whatsapp {
+            color: #25d366;
+        }
+
+        /* Twitter */
+        .twitter {
+            color: #1da1f2;
+        }
+
+        /* Threads */
+        .threads {
+            color: #000000;
+        }
+
+        /* Facebook */
+        .facebook {
+            color: #1877f2;
+        }
+
+        /* Generator Pages Common Styles */
+        .generator-page {
+            display: none;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 15px;
+        }
+
+        .generator-page.active {
+            display: block;
+        }
+
+        .generator-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .generator-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #00c6ff;
+        }
+
+        .generator-header p {
+            color: #a5b1c2;
+            font-size: 0.9rem;
+        }
+
+        .generator-main {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .generator-input, .generator-preview {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            color: #00c6ff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        .input-group input,
+        .input-group textarea,
+        .input-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .input-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        /* Placeholder Styling yang Lebih Baik */
+        ::placeholder {
+            color: rgba(255, 255, 255, 0.4) !important;
+        }
+        
+        .placeholder-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .placeholder-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px dashed rgba(255, 255, 255, 0.15);
+        }
+
+        .placeholder-item label {
+            font-size: 0.8rem;
+            color: #a5b1c2;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .placeholder-item input,
+        .placeholder-item textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 0.85rem;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .generator-btn {
+            padding: 10px 15px;
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .generator-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 114, 255, 0.4);
+        }
+
+        .generator-btn.reset {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .download-section {
+            text-align: center;
+        }
+
+        .download-btn {
+            padding: 12px 20px;
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .download-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 114, 255, 0.4);
+        }
+
+        .download-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            text-align: center;
+            display: none;
+        }
+
+        .success {
+            background: rgba(0, 255, 136, 0.1);
+            color: #00ff88;
+            border-left: 4px solid #00ff88;
+        }
+
+        .error {
+            background: rgba(255, 50, 50, 0.1);
+            color: #ff5555;
+            border-left: 4px solid #ff5555;
+        }
+
+        /* Threads Preview Styles */
+        .threads-preview-box {
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 0.85rem;
+            background: rgba(255, 255, 255, 0.95);
+            color: #000;
+            margin-bottom: 15px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .threads-preview-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .threads-preview-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #00c6ff, #0072ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        .threads-preview-user h4 {
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+            color: #000;
+        }
+
+        .threads-preview-user p {
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        .threads-preview-content {
+            line-height: 1.4;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 0.85rem;
+        }
+
+        .threads-preview-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        .threads-preview-stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Instagram Preview Styles */
+        .instagram-preview-box {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            margin-bottom: 15px;
+            border: 1px solid #dbdbdb;
+            max-width: 470px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .instagram-preview-header {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border-bottom: 1px solid #efefef;
+        }
+
+        .instagram-preview-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #00c6ff, #0072ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 12px;
+            font-size: 14px;
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 1px #ff0080;
+        }
+
+        .instagram-preview-user h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #262626;
+            margin-bottom: 2px;
+        }
+
+        .instagram-preview-user p {
+            font-size: 12px;
+            color: #8e8e8e;
+        }
+
+        .instagram-preview-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #00c6ff, #0072ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .instagram-preview-actions {
+            padding: 12px 16px 8px;
+            border-bottom: 1px solid #efefef;
+        }
+
+        .action-icons {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+
+        .action-icons i {
+            font-size: 20px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .action-icons i:hover {
+            transform: scale(1.1);
+        }
+
+        .action-icons .fa-heart {
+            color: #ed4956;
+        }
+
+        .action-icons .fa-comment {
+            color: #262626;
+        }
+
+        .action-icons .fa-paper-plane {
+            color: #262626;
+        }
+
+        .action-icons .fa-bookmark {
+            margin-left: auto;
+            color: #262626;
+        }
+
+        .instagram-preview-likes {
+            font-size: 14px;
+            font-weight: 600;
+            color: #262626;
+            margin-bottom: 8px;
+        }
+
+        .instagram-preview-caption {
+            padding: 0 16px 8px;
+            font-size: 14px;
+            color: #262626;
+            line-height: 1.5;
+        }
+
+        .instagram-preview-caption strong {
+            color: #262626;
+            margin-right: 5px;
+        }
+
+        .instagram-preview-time {
+            padding: 0 16px 12px;
+            font-size: 10px;
+            color: #8e8e8e;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* WhatsApp Generator Styles */
+        .whatsapp-form-container {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 20px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .whatsapp-form-container h2 {
+            color: #00c6ff;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        .whatsapp-form-group {
+            margin-bottom: 15px;
+        }
+
+        .whatsapp-form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.9rem;
+        }
+
+        .whatsapp-form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .whatsapp-form-control:focus {
+            border-color: #00c6ff;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(0, 198, 255, 0.2);
+        }
+
+        .whatsapp-preview-container {
+            background-color: #111b21;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 380px;
+            height: 650px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .whatsapp-preview-header {
+            background-color: #202c33;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            border-bottom: 1px solid #2a3942;
+        }
+
+        .whatsapp-profile-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .whatsapp-profile-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #00a884;
+        }
+
+        .whatsapp-profile-name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .whatsapp-time-display {
+            font-size: 0.75rem;
+            color: #aebac1;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 3px 8px;
+            border-radius: 10px;
+            margin-top: 2px;
+        }
+
+        .whatsapp-preview-body {
+            flex: 1;
+            background-color: #0c151c;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .whatsapp-status-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .whatsapp-status-box {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #0c151c;
+        }
+
+        .whatsapp-no-status {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #8696a0;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .whatsapp-no-status i {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .whatsapp-status-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .whatsapp-viewers-count {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.8);
+            background: rgba(0, 0, 0, 0.6);
+            padding: 6px 12px;
+            border-radius: 15px;
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .whatsapp-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 114, 255, 0.4);
+        }
+
+        .whatsapp-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .whatsapp-btn-example {
+            background: rgba(255, 255, 255, 0.1);
+            margin-top: 5px;
+        }
+
+        /* Twitter Generator Styles */
+        .twitter-content-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .twitter-input-section, .twitter-preview-section {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .twitter-preview {
+            background-color: #15202b;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+            border: 1px solid #38444d;
+            font-family: 'Roboto', sans-serif;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .twitter-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .twitter-profile-pic {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 12px;
+            border: 2px solid #00a2ff;
+        }
+
+        .twitter-user-info {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .twitter-display-name {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .twitter-badge {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            margin-left: 5px;
+        }
+
+        .twitter-username {
+            color: #8a9aa9;
+            font-size: 0.85rem;
+        }
+
+        .twitter-date {
+            color: #8a9aa9;
+            font-size: 0.8rem;
+            margin-top: 2px;
+            width: 100%;
+        }
+
+        .twitter-text {
+            font-size: 1rem;
+            line-height: 1.4;
+            margin-bottom: 15px;
+            flex-grow: 1;
+            padding: 8px 0;
+        }
+
+        .twitter-stats {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 12px;
+            border-top: 1px solid #38444d;
+            color: #8a9aa9;
+            font-size: 0.8rem;
+        }
+
+        .twitter-stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .twitter-stat i {
+            font-size: 0.9rem;
+        }
+
+        /* Badge Selector */
+        .badge-selector {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-top: 8px;
+            max-height: 120px;
+            overflow-y: auto;
+            padding: 5px;
+            background: rgba(0, 30, 60, 0.5);
+            border-radius: 8px;
+        }
+
+        .badge-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+            font-size: 0.8rem;
+        }
+
+        .badge-option:hover {
+            transform: scale(1.1);
+        }
+
+        .badge-option.selected {
+            border-color: #00a2ff;
+            box-shadow: 0 0 8px #00a2ff;
+        }
+
+        /* Facebook Generator Styles */
+        .facebook-main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .facebook-input-section {
+            flex: 1;
+            min-width: 280px;
+            max-width: 480px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .facebook-preview-section {
+            flex: 1;
+            min-width: 280px;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .facebook-preview-container {
+            background: white;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 450px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+            border: 1px solid #dddfe2;
+        }
+
+        .facebook-post {
+            padding: 14px;
+            color: #1c1e21;
+        }
+
+        .facebook-post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .facebook-profile-img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 10px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .facebook-profile-info {
+            flex: 1;
+        }
+
+        .facebook-profile-name {
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: #050505;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .facebook-post-meta {
+            font-size: 0.75rem;
+            color: #65676b;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 2px;
+        }
+
+        .facebook-post-time {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .facebook-badge-icon {
+            font-size: 0.85rem;
+        }
+
+        .facebook-post-content {
+            margin-bottom: 14px;
+        }
+
+        .facebook-post-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 14px;
+            border: 1px solid #ced0d4;
+        }
+
+        .facebook-post-text {
+            font-size: 0.875rem;
+            line-height: 1.3;
+            color: #050505;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .facebook-post-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-top: 1px solid #e4e6eb;
+            border-bottom: 1px solid #e4e6eb;
+            color: #65676b;
+            font-size: 0.75rem;
+        }
+
+        .facebook-post-actions {
+            display: flex;
+            justify-content: space-around;
+            padding: 6px 0;
+            border-top: 1px solid #e4e6eb;
+        }
+
+        .facebook-post-action {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #65676b;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 0.875rem;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .facebook-post-action:hover {
+            background: #f0f2f5;
+        }
+
+        .facebook-post-action i {
+            font-size: 1rem;
+        }
+
+        .facebook-like-icon {
+            color: #1877f2;
+        }
+
+        .facebook-comment-icon {
+            color: #65676b;
+        }
+
+        .facebook-share-icon {
+            color: #45bd62;
+        }
+
+        /* Color Options */
+        .color-options, .badge-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .color-option {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .color-option:hover, .color-option.active {
+            transform: scale(1.1);
+            border-color: white;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .badge-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            font-size: 1.6rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .badge-option:hover, .badge-option.active {
+            transform: scale(1.05);
+            border-color: white;
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Badge Colors */
+        .badge-blue { background: linear-gradient(45deg, #0066cc, #00a2ff); }
+        .badge-red { background: linear-gradient(45deg, #ff3366, #ff0066); }
+        .badge-green { background: linear-gradient(45deg, #00cc66, #00ff88); }
+        .badge-gold { background: linear-gradient(45deg, #ffcc00, #ff9900); }
+        .badge-purple { background: linear-gradient(45deg, #9933ff, #cc66ff); }
+        .badge-pink { background: linear-gradient(45deg, #ff66cc, #ff33cc); }
+        .badge-cyan { background: linear-gradient(45deg, #00cccc, #00ffff); }
+        .badge-orange { background: linear-gradient(45deg, #ff6600, #ff9933); }
+        .badge-silver { background: linear-gradient(45deg, #999999, #cccccc); }
+        .badge-black { background: linear-gradient(45deg, #333333, #666666); }
+
+        /* Back Button */
+        .btn-back {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px 0 15px;
+            margin-top: auto;
+            color: #a5b1c2;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            font-size: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .welcome-text {
+                font-size: 1.5rem;
+            }
+            
+            .btn-open-menu {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+            
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-name {
+                font-size: 1.3rem;
+            }
+            
+            .generator-main {
+                flex-direction: column;
+            }
+            
+            .generator-input, .generator-preview {
+                min-width: 100%;
+            }
+            
+            .placeholder-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+            }
+            
+            .whatsapp-preview-container {
+                height: 550px;
+                max-width: 100%;
+            }
+            
+            .twitter-content-wrapper,
+            .facebook-main-content {
+                flex-direction: column;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 30, 60, 0.5);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(#0066cc, #00a2ff);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Fake Sosmed</h1>
+        </header>
+
+        <main>
+            <section class="video-section">
+                <div class="video-wrapper">
+                    <video id="fakeVideo" autoplay muted loop playsinline>
+                        <!-- Fallback jika video tidak ada -->
+                        <source src="FAKE.MP4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="video-overlay">
+                        <div class="welcome-text">Selamat Datang di Fake Sosmed Generator!</div>
+                        <button id="openMenuBtn" class="btn-open-menu">
+                            <i class="fas fa-chevron-down"></i> Pilih Fake Sosmed
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="socialMenu" class="social-menu">
+                <h2 style="margin-bottom: 15px; color: #00c6ff; font-size: 1.5rem;">Pilih Platform Sosial Media</h2>
+                <div class="social-grid">
+                    <div class="social-card instagram" data-platform="instagram">
+                        <div class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div class="social-name">Fake Instagram</div>
+                        <div class="social-desc">Buat postingan Instagram palsu dengan mudah</div>
+                    </div>
+                    
+                    <div class="social-card whatsapp" data-platform="whatsapp">
+                        <div class="social-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="social-name">Fake Whatsapp</div>
+                        <div class="social-desc">Buat status WhatsApp palsu dengan mudah</div>
+                    </div>
+                    
+                    <div class="social-card twitter" data-platform="twitter">
+                        <div class="social-icon">
+                            <i class="fab fa-twitter"></i>
+                        </div>
+                        <div class="social-name">Fake Tweets</div>
+                        <div class="social-desc">Buat tweet palsu dari akun siapa saja</div>
+                    </div>
+                    
+                    <div class="social-card threads" data-platform="threads">
+                        <div class="social-icon">
+                            <i class="fab fa-threads"></i>
+                        </div>
+                        <div class="social-name">Fake Threads</div>
+                        <div class="social-desc">Buat thread palsu untuk simulasi</div>
+                    </div>
+                    
+                    <div class="social-card facebook" data-platform="facebook">
+                        <div class="social-icon">
+                            <i class="fab fa-facebook"></i>
+                        </div>
+                        <div class="social-name">Fake Facebook</div>
+                        <div class="social-desc">Buat postingan Facebook palsu</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Halaman Threads Generator -->
+            <section id="threadsGeneratorPage" class="generator-page">
+                <div class="generator-header">
+                    <h2><i class="fab fa-threads"></i> Fake Threads Generator</h2>
+                    <p>Buat thread palsu dengan mudah menggunakan Threads Generator</p>
+                </div>
+                
+                <div class="generator-main">
+                    <div class="generator-input">
+                        <h3 class="section-title"><i class="fas fa-cogs"></i> Buat Thread Baru</h3>
+                        
+                        <div class="input-group">
+                            <label for="threadsUsername"><i class="fas fa-at"></i> Username Threads</label>
+                            <input type="text" id="threadsUsername" placeholder="Masukkan username tanpa @" value="kenshidizz">
+                        </div>
+                        
+                        <div class="placeholder-container">
+                            <div class="placeholder-item">
+                                <label for="threadsName"><i class="fas fa-user"></i> Nama</label>
+                                <input type="text" id="threadsName" placeholder="Masukkan nama lengkap">
+                            </div>
+                            
+                            <div class="placeholder-item">
+                                <label for="threadsAvatar"><i class="fas fa-image"></i> Avatar (URL)</label>
+                                <input type="text" id="threadsAvatar" placeholder="Masukkan URL foto profil">
+                            </div>
+                            
+                            <div class="placeholder-item">
+                                <label for="threadsText"><i class="fas fa-comment"></i> Teks Thread</label>
+                                <textarea id="threadsText" placeholder="Tulis teks thread disini...">Hai! Ini adalah contoh thread palsu yang dibuat dengan Threads Generator. Thread ini akan terlihat seperti thread asli di platform Threads dengan semua elemen yang diperlukan.</textarea>
+                            </div>
+                            
+                            <div class="placeholder-item">
+                                <label for="threadsLikes"><i class="fas fa-heart"></i> Jumlah Suka</label>
+                                <input type="text" id="threadsLikes" placeholder="24" value="24">
+                            </div>
+                            
+                            <div class="placeholder-item">
+                                <label for="threadsComments"><i class="fas fa-comment-dots"></i> Jumlah Komentar</label>
+                                <input type="text" id="threadsComments" placeholder="5" value="5">
+                            </div>
+                            
+                            <div class="placeholder-item">
+                                <label for="threadsShares"><i class="fas fa-share"></i> Jumlah Share</label>
+                                <input type="text" id="threadsShares" placeholder="3" value="3">
+                            </div>
+                            
+                            <div class="placeholder-item">
+                                <label for="threadsTime"><i class="fas fa-clock"></i> Jam Thread</label>
+                                <input type="text" id="threadsTime" placeholder="2 jam, 5 menit, 1 hari" value="2 jam">
+                            </div>
+                        </div>
+                        
+                        <div class="buttons-container">
+                            <button id="threadsGenerateBtn" class="generator-btn">
+                                <i class="fas fa-magic"></i> Generate Thread
+                            </button>
+                            <button id="threadsResetBtn" class="generator-btn reset">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+                        
+                        <div id="threadsSuccessMessage" class="message success">
+                            <i class="fas fa-check-circle"></i> Thread berhasil dibuat!
+                        </div>
+                        
+                        <div id="threadsErrorMessage" class="message error">
+                            <i class="fas fa-exclamation-circle"></i> <span id="threadsErrorText">Terjadi kesalahan. Coba lagi.</span>
+                        </div>
+                    </div>
+                    
+                    <div class="generator-preview">
+                        <h3 class="section-title"><i class="fas fa-eye"></i> Preview Thread</h3>
+                        
+                        <div class="threads-preview-box" id="threadsPreview">
+                            <div class="threads-preview-header">
+                                <div class="threads-preview-avatar" id="threadsAvatarPreview">K</div>
+                                <div class="threads-preview-user">
+                                    <h4 id="threadsNamePreview">Kenshi Dizz</h4>
+                                    <p id="threadsUsernamePreview">@kenshidizz · <span id="threadsTimePreview">2 jam</span></p>
+                                </div>
+                            </div>
+                            
+                            <div class="threads-preview-content" id="threadsContentPreview">
+                                Hai! Ini adalah contoh thread palsu yang dibuat dengan Threads Generator. Thread ini akan terlihat seperti thread asli di platform Threads dengan semua elemen yang diperlukan.
+                            </div>
+                            
+                            <div class="threads-preview-stats">
+                                <div class="threads-preview-stat">
+                                    <i class="fas fa-heart" style="color:#e4405f;"></i>
+                                    <span id="threadsLikesPreview">24</span> Suka
+                                </div>
+                                <div class="threads-preview-stat">
+                                    <i class="fas fa-comment" style="color:#1da1f2;"></i>
+                                    <span id="threadsCommentsPreview">5</span> Komentar
+                                </div>
+                                <div class="threads-preview-stat">
+                                    <i class="fas fa-share" style="color:#25d366;"></i>
+                                    <span id="threadsSharesPreview">3</span> Share
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="download-section">
+                            <button id="threadsDownloadBtn" class="download-btn">
+                                <i class="fas fa-download"></i> Download Thread
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button id="threadsBackBtn" class="btn-back">
+                        <i class="fas fa-arrow-left"></i> Kembali ke Menu Utama
+                    </button>
+                </div>
+            </section>
+
+            <!-- Halaman Instagram Generator -->
+            <section id="instagramGeneratorPage" class="generator-page">
+                <div class="generator-header">
+                    <h2><i class="fab fa-instagram"></i> Fake Instagram Generator</h2>
+                    <p>Buat postingan Instagram palsu dengan mudah</p>
+                </div>
+                
+                <div class="generator-main">
+                    <div class="generator-input">
+                        <h3 class="section-title"><i class="fas fa-cogs"></i> Buat Postingan Baru</h3>
+                        
+                        <div class="input-group">
+                            <label for="instagramUsername"><i class="fas fa-at"></i> Username Instagram</label>
+                            <input type="text" id="instagramUsername" placeholder="Masukkan username tanpa @" value="kenshidizz">
+                        </div>
+                        
+                        <div class="placeholder-container">
+                            <div class="placeholder-item">
+                                <label for="instagramName"><i class="fas fa-user"></i> Nama</label>
+                                <input type="text" id="instagramName" placeholder="Masukkan nama lengkap">
+                            </div>
+                            
+                            <div class="placeholder-item">
+                                <label for="instagramLocation"><i class="fas fa-map-marker-alt"></i> Lokasi</label>
+                                <input type="text" id="instagramLocation" placeholder="Masukkan lokasi" value="Tokyo, Japan">
+                            </div>
+                            
+                            <div class="placeholder-item">
+                                <label for="instagramAvatar"><i class="fas fa-user-circle"></i> Foto Profil (URL)</label>
+                                <input type="text" id="instagramAvatar" placeholder="Masukkan URL foto profil">
+                            </div>
+                            
+                            <div class="placeholder-item">
+                                <label for="instagramImageUrl"><i class="fas fa-image"></i> Foto Postingan (URL)</label>
+                                <input type="text" id="instagramImageUrl" placeholder="Masukkan URL foto untuk postingan">
+                            </div>
+                            
+                            <div class="placeholder-item">
+                                <label for="instagramCaption"><i class="fas fa-comment"></i> Caption</label>
+                                <textarea id="instagramCaption" placeholder="Tulis caption disini...">Ini adalah contoh postingan Instagram palsu yang dibuat dengan Fake Instagram Generator!</textarea>
+                            </div>
+                            
+                            <div class="placeholder-item">
+                                <label for="instagramLikes"><i class="fas fa-heart"></i> Jumlah Like</label>
+                                <input type="text" id="instagramLikes" placeholder="1.234" value="1.234">
+                            </div>
+                            
+                            <div class="placeholder-item">
+                                <label for="instagramComments"><i class="fas fa-comment-dots"></i> Jumlah Komentar</label>
+                                <input type="text" id="instagramComments" placeholder="56" value="56">
+                            </div>
+                            
+                            <div class="placeholder-item">
+                                <label for="instagramTime"><i class="fas fa-clock"></i> Waktu Posting</label>
+                                <input type="text" id="instagramTime" placeholder="2 HARI YANG LALU" value="2 HARI YANG LALU">
+                            </div>
+                        </div>
+                        
+                        <div class="buttons-container">
+                            <button id="instagramGenerateBtn" class="generator-btn">
+                                <i class="fas fa-magic"></i> Generate Post
+                            </button>
+                            <button id="instagramResetBtn" class="generator-btn reset">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+                        
+                        <div id="instagramSuccessMessage" class="message success">
+                            <i class="fas fa-check-circle"></i> Postingan berhasil dibuat!
+                        </div>
+                        
+                        <div id="instagramErrorMessage" class="message error">
+                            <i class="fas fa-exclamation-circle"></i> <span id="instagramErrorText">Terjadi kesalahan. Coba lagi.</span>
+                        </div>
+                    </div>
+                    
+                    <div class="generator-preview">
+                        <h3 class="section-title"><i class="fas fa-eye"></i> Preview Postingan</h3>
+                        
+                        <div class="instagram-preview-box" id="instagramPreview">
+                            <div class="instagram-preview-header">
+                                <div class="instagram-preview-avatar pulse" id="instagramAvatarPreview">K</div>
+                                <div class="instagram-preview-user">
+                                    <h4 id="instagramNamePreview">Kenshi Dizz</h4>
+                                    <p id="instagramLocationPreview">Tokyo, Japan</p>
+                                </div>
+                                <div style="margin-left: auto; color: #262626;">
+                                    <i class="fas fa-ellipsis-h"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="instagram-preview-image" id="instagramImagePreview">
+                                <i class="fas fa-camera" id="instagramImagePlaceholder"></i>
+                                <div style="position:absolute; bottom:10px; right:10px; background:rgba(0,0,0,0.5); color:white; padding:2px 8px; border-radius:3px; font-size:12px;">
+                                    <i class="fas fa-images"></i> 1/1
+                                </div>
+                            </div>
+                            
+                            <div class="instagram-preview-actions">
+                                <div class="action-icons">
+                                    <i class="fas fa-heart" id="instagramLikeIcon"></i>
+                                    <i class="far fa-comment"></i>
+                                    <i class="far fa-paper-plane"></i>
+                                    <i class="far fa-bookmark"></i>
+                                </div>
+                                <div class="instagram-preview-likes" id="instagramLikesPreview">1.234 suka</div>
+                            </div>
+                            
+                            <div class="instagram-preview-caption">
+                                <strong id="instagramCaptionUsername">kenshidizz</strong>
+                                <span id="instagramCaptionPreview">Ini adalah contoh postingan Instagram palsu yang dibuat dengan Fake Instagram Generator!</span>
+                            </div>
+                            
+                            <div class="instagram-preview-time" id="instagramTimePreview">
+                                2 HARI YANG LALU
+                            </div>
+                        </div>
+                        
+                        <div class="download-section">
+                            <button id="instagramDownloadBtn" class="download-btn">
+                                <i class="fas fa-download"></i> Download Postingan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button id="instagramBackBtn" class="btn-back">
+                        <i class="fas fa-arrow-left"></i> Kembali ke Menu Utama
+                    </button>
+                </div>
+            </section>
+
+            <!-- Halaman WhatsApp Generator -->
+            <section id="whatsappGeneratorPage" class="generator-page">
+                <div class="generator-header">
+                    <h2><i class="fab fa-whatsapp"></i> Fake WhatsApp Generator</h2>
+                    <p>Buat status WhatsApp palsu dengan mudah</p>
+                </div>
+                
+                <div class="generator-main">
+                    <div class="generator-input">
+                        <div class="whatsapp-form-container">
+                            <h2>Pengaturan Status</h2>
+                            
+                            <div class="whatsapp-form-group">
+                                <label for="whatsappName">Masukkan Nama</label>
+                                <input type="text" id="whatsappName" class="whatsapp-form-control" placeholder="Contoh: Andi Susanto" value="Andi Susanto">
+                                <div class="small-text" style="color: #a5b1c2; margin-top: 4px;">Nama akan muncul di bagian kiri atas status</div>
+                            </div>
+                            
+                            <div class="whatsapp-form-group">
+                                <label for="whatsappProfilePic">Masukkan URL Foto Profil</label>
+                                <input type="text" id="whatsappProfilePic" class="whatsapp-form-control" placeholder="Contoh: https://example.com/foto-profil.jpg" value="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80">
+                                <div class="small-text" style="color: #a5b1c2; margin-top: 4px;">URL gambar untuk foto profil bulat di bagian kiri</div>
+                            </div>
+                            
+                            <div class="whatsapp-form-group">
+                                <label for="whatsappStatusImage">Masukkan URL Status</label>
+                                <input type="text" id="whatsappStatusImage" class="whatsapp-form-control" placeholder="Contoh: https://example.com/foto-status.jpg" value="https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+                                <div class="small-text" style="color: #a5b1c2; margin-top: 4px;">URL gambar untuk status (kotak akan menyesuaikan gambar)</div>
+                            </div>
+                            
+                            <div class="whatsapp-form-group">
+                                <label for="whatsappStatusTime">Masukkan Jam</label>
+                                <input type="text" id="whatsappStatusTime" class="whatsapp-form-control" placeholder="Contoh: 17:30" value="17:30">
+                                <div class="small-text" style="color: #a5b1c2; margin-top: 4px;">Waktu penayangan status (format 24 jam)</div>
+                            </div>
+                            
+                            <div class="whatsapp-form-group">
+                                <label for="whatsappViewersCount">Masukkan Jumlah Penonton</label>
+                                <input type="text" id="whatsappViewersCount" class="whatsapp-form-control" placeholder="Contoh: 15" value="15">
+                                <div class="small-text" style="color: #a5b1c2; margin-top: 4px;">Jumlah orang yang telah melihat status Anda</div>
+                            </div>
+                            
+                            <button id="whatsappUpdateBtn" class="whatsapp-btn">
+                                <i class="fas fa-sync-alt"></i> Perbarui Status
+                            </button>
+                            
+                            <button id="whatsappExampleBtn" class="whatsapp-btn whatsapp-btn-example">
+                                <i class="fas fa-magic"></i> Gunakan Contoh Data
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="generator-preview">
+                        <h3 class="section-title"><i class="fas fa-eye"></i> Preview Status WhatsApp</h3>
+                        
+                        <div class="whatsapp-preview-container">
+                            <div class="whatsapp-preview-header">
+                                <div class="whatsapp-profile-info">
+                                    <img id="whatsappPreviewProfilePic" class="whatsapp-profile-pic" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Foto Profil">
+                                    <div>
+                                        <div id="whatsappPreviewName" class="whatsapp-profile-name">Andi Susanto</div>
+                                        <div id="whatsappPreviewTime" class="whatsapp-time-display">17:30</div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <i class="fas fa-ellipsis-v" style="color: #aebac1; font-size: 1rem;"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="whatsapp-preview-body">
+                                <div class="whatsapp-status-box">
+                                    <img id="whatsappPreviewStatusImage" class="whatsapp-status-image" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Status">
+                                </div>
+                                
+                                <div class="whatsapp-status-footer">
+                                    <div class="whatsapp-viewers-count">
+                                        <i class="fas fa-users"></i> <span id="whatsappPreviewViewers">15</span> penonton
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="download-section" style="margin-top: 20px;">
+                            <button id="whatsappDownloadBtn" class="download-btn">
+                                <i class="fas fa-download"></i> Download Status
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button id="whatsappBackBtn" class="btn-back">
+                        <i class="fas fa-arrow-left"></i> Kembali ke Menu Utama
+                    </button>
+                </div>
+            </section>
+
+            <!-- Halaman Twitter Generator -->
+            <section id="twitterGeneratorPage" class="generator-page">
+                <div class="generator-header">
+                    <h2><i class="fab fa-twitter"></i> Fake Twitter Generator</h2>
+                    <p>Buat tweet palsu dengan mudah</p>
+                </div>
+                
+                <div class="twitter-content-wrapper">
+                    <div class="twitter-input-section">
+                        <h2 class="section-title">Data Tweet</h2>
+                        
+                        <div class="input-group">
+                            <label for="twitterName">Nama:</label>
+                            <input type="text" id="twitterName" placeholder="Contoh: Kenshi Dizz" value="Kenshi Dizz">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="twitterUsername">Username:</label>
+                            <input type="text" id="twitterUsername" placeholder="Contoh: @kenshidizz" value="@kenshidizz">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="twitterPhotoUrl">URL Foto:</label>
+                            <input type="text" id="twitterPhotoUrl" placeholder="https://example.com/foto.jpg" value="https://i.pravatar.cc/150?img=68">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Pilih Badge:</label>
+                            <div class="badge-selector" id="twitterBadgeSelector">
+                                <!-- Badge options will be added by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="twitterDate">Tanggal:</label>
+                            <input type="text" id="twitterDate" placeholder="15 Juli 2023" value="15 Juli 2023">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="twitterTime">Jam:</label>
+                            <input type="text" id="twitterTime" placeholder="14:30" value="14:30">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="twitterTweetText">Teks Tweet:</label>
+                            <textarea id="twitterTweetText" rows="3" placeholder="Tulis isi tweet Anda di sini...">Halo wok! Ini adalah contoh tweet yang dihasilkan dari Tweet Generator. Bisa kanss wok! 🚀✨</textarea>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="twitterLikes">Jumlah Like:</label>
+                            <input type="number" id="twitterLikes" placeholder="150" value="150">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="twitterQuotes">Jumlah Quote Tweets:</label>
+                            <input type="number" id="twitterQuotes" placeholder="25" value="25">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="twitterRetweets">Jumlah Retweet:</label>
+                            <input type="number" id="twitterRetweets" placeholder="75" value="75">
+                        </div>
+                        
+                        <h2 class="section-title">Pengaturan Tampilan</h2>
+                        
+                        <div class="placeholder-container">
+                            <div class="placeholder-item">
+                                <label for="twitterFontStyle">Font Tweet:</label>
+                                <select id="twitterFontStyle">
+                                    <option value="'Roboto', sans-serif">Roboto (Standar)</option>
+                                    <option value="'Poppins', sans-serif">Poppins (Modern)</option>
+                                    <option value="'Arial', sans-serif">Arial (Bersih)</option>
+                                    <option value="'Courier New', monospace">Courier (Kode)</option>
+                                    <option value="'Georgia', serif">Georgia (Elegan)</option>
+                                    <option value="'Verdana', sans-serif">Verdana (Mudah Dibaca)</option>
+                                    <option value="'Trebuchet MS', sans-serif">Trebuchet (Unik)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="placeholder-item">
+                                <label for="twitterBgColor">Background Tweet:</label>
+                                <select id="twitterBgColor">
+                                    <option value="#15202b">Twitter Dark (Standar)</option>
+                                    <option value="#000000">Hitam</option>
+                                    <option value="#ffffff">Putih</option>
+                                    <option value="#001f3f">Biru Tua</option>
+                                    <option value="#003366">Biru Navy</option>
+                                    <option value="#0a0a0a">Hitam Pekat</option>
+                                    <option value="#1a1a2e">Biru Gelap</option>
+                                    <option value="#2d3436">Abu-abu Gelap</option>
+                                    <option value="#ffeaa7">Kuning Muda</option>
+                                    <option value="#dfe6e9">Abu-abu Muda</option>
+                                    <option value="#00b894">Hijau Mint</option>
+                                    <option value="#6c5ce7">Ungu</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="buttons-container">
+                            <button id="twitterGenerateBtn" class="generator-btn">
+                                <i class="fas fa-magic"></i> Generate Tweet
+                            </button>
+                            <button id="twitterResetBtn" class="generator-btn reset">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="twitter-preview-section">
+                        <h2 class="section-title">Preview Tweet</h2>
+                        <div class="twitter-preview" id="twitterPreview">
+                            <div class="twitter-header">
+                                <img src="https://i.pravatar.cc/150?img=68" alt="Profile" class="twitter-profile-pic" id="twitterPreviewProfilePic">
+                                <div class="twitter-user-info">
+                                    <div class="twitter-display-name" id="twitterPreviewName">Kenshi Dizz 
+                                        <span class="twitter-badge badge-blue" id="twitterPreviewBadge">✓</span>
+                                    </div>
+                                    <div class="twitter-username" id="twitterPreviewUsername">@kenshidizz</div>
+                                    <div class="twitter-date" id="twitterPreviewDate">15 Juli 2023 · 14:30</div>
+                                </div>
+                            </div>
+                            
+                            <div class="twitter-text" id="twitterPreviewText">
+                                Halo wok! Ini adalah contoh tweet yang dihasilkan dari Tweet Generator. Bisa kanss wok! 🚀✨
+                            </div>
+                            
+                            <div class="twitter-stats">
+                                <div class="twitter-stat">
+                                    <i class="far fa-comment"></i>
+                                    <span id="twitterPreviewReplies">45</span>
+                                </div>
+                                <div class="twitter-stat">
+                                    <i class="fas fa-retweet"></i>
+                                    <span id="twitterPreviewRetweets">75</span>
+                                </div>
+                                <div class="twitter-stat">
+                                    <i class="far fa-heart"></i>
+                                    <span id="twitterPreviewLikes">150</span>
+                                </div>
+                                <div class="twitter-stat">
+                                    <i class="far fa-chart-bar"></i>
+                                    <span id="twitterPreviewQuotes">25</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 15px;">
+                            <p style="color: #00ff88; font-size: 0.9rem;">
+                                <i class="fas fa-check-circle"></i> Tweet Anda Sudah Jadi Wok.
+                            </p>
+                        </div>
+                        
+                        <div class="download-section">
+                            <button id="twitterDownloadBtn" class="download-btn">
+                                <i class="fas fa-download"></i> Download Tweet
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button id="twitterBackBtn" class="btn-back">
+                        <i class="fas fa-arrow-left"></i> Kembali ke Menu Utama
+                    </button>
+                </div>
+            </section>
+
+            <!-- Halaman Facebook Generator -->
+            <section id="facebookGeneratorPage" class="generator-page">
+                <div class="generator-header">
+                    <h2><i class="fab fa-facebook"></i> Fake Facebook Generator</h2>
+                    <p>Buat postingan Facebook palsu dengan mudah</p>
+                </div>
+                
+                <div class="facebook-main-content">
+                    <section class="facebook-input-section">
+                        <h2 class="section-title">Input Data Postingan</h2>
+                        
+                        <div class="input-group">
+                            <label for="facebookName">Masukkan Nama</label>
+                            <input type="text" id="facebookName" placeholder="John Doe" value="Kenshi Dizz">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="facebookPhotoUrl">Masukkan URL Foto Profil</label>
+                            <input type="text" id="facebookPhotoUrl" placeholder="https://example.com/photo.jpg" value="https://i.pravatar.cc/150?img=5">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="facebookPostImageUrl">Masukkan URL Gambar Posting</label>
+                            <input type="text" id="facebookPostImageUrl" placeholder="https://example.com/post-image.jpg" value="https://images.unsplash.com/photo-1579546929518-9e396f3cc809?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="facebookPostText">Masukkan Teks Postingan</label>
+                            <input type="text" id="facebookPostText" placeholder="Apa yang Anda pikirkan?" value="Hari ini saya telah menyelesaikan proyek generator postingan Facebook palsu! Alat yang sangat berguna untuk membuat konten menarik.">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="facebookPostDate">Masukkan Tanggal</label>
+                            <input type="text" id="facebookPostDate" placeholder="DD MMMM YYYY" value="30 Desember 2024">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="facebookPostTime">Masukkan Jam</label>
+                            <input type="text" id="facebookPostTime" placeholder="HH:MM" value="14:30">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="facebookLikes">Jumlah Like</label>
+                            <input type="number" id="facebookLikes" placeholder="0" value="245">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="facebookComments">Jumlah Comment</label>
+                            <input type="number" id="facebookComments" placeholder="0" value="38">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="facebookShares">Jumlah Share</label>
+                            <input type="number" id="facebookShares" placeholder="0" value="12">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Pilih Warna Tema</label>
+                            <p style="color: #a5b1c2; font-size: 0.85rem; margin-bottom: 10px;">Warna akan diterapkan pada badge, ikon, dan teks interaksi</p>
+                            <div class="color-options">
+                                <div class="color-option active" style="background-color: #1877f2;" data-color="#1877f2"></div>
+                                <div class="color-option" style="background-color: #000000;" data-color="#000000"></div>
+                                <div class="color-option" style="background-color: #ffffff;" data-color="#ffffff"></div>
+                                <div class="color-option" style="background-color: #e1306c;" data-color="#e1306c"></div>
+                                <div class="color-option" style="background-color: #1da1f2;" data-color="#1da1f2"></div>
+                                <div class="color-option" style="background-color: #ff0000;" data-color="#ff0000"></div>
+                                <div class="color-option" style="background-color: #00ff00;" data-color="#00ff00"></div>
+                                <div class="color-option" style="background-color: #ffff00;" data-color="#ffff00"></div>
+                                <div class="color-option" style="background-color: #ffa500;" data-color="#ffa500"></div>
+                                <div class="color-option" style="background-color: #800080;" data-color="#800080"></div>
+                                <div class="color-option" style="background-color: #00ffff;" data-color="#00ffff"></div>
+                                <div class="color-option" style="background-color: #a52a2a;" data-color="#a52a2a"></div>
+                                <div class="color-option" style="background-color: #8a2be2;" data-color="#8a2be2"></div>
+                                <div class="color-option" style="background-color: #ff1493;" data-color="#ff1493"></div>
+                                <div class="color-option" style="background-color: #00ced1;" data-color="#00ced1"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Pilih Badge</label>
+                            <p style="color: #a5b1c2; font-size: 0.85rem; margin-bottom: 10px;">Pilih badge yang akan muncul di samping nama</p>
+                            <div class="badge-options">
+                                <div class="badge-option active" data-badge="facebook">
+                                    <i class="fab fa-facebook"></i>
+                                </div>
+                                <div class="badge-option" data-badge="verified">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="badge-option" data-badge="star">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="badge-option" data-badge="crown">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                                <div class="badge-option" data-badge="fire">
+                                    <i class="fas fa-fire"></i>
+                                </div>
+                                <div class="badge-option" data-badge="heart">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <div class="badge-option" data-badge="trophy">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <div class="badge-option" data-badge="shield">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="badge-option" data-badge="bolt">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div class="badge-option" data-badge="flag">
+                                    <i class="fas fa-flag"></i>
+                                </div>
+                                <div class="badge-option" data-badge="gem">
+                                    <i class="fas fa-gem"></i>
+                                </div>
+                                <div class="badge-option" data-badge="award">
+                                    <i class="fas fa-award"></i>
+                                </div>
+                                <div class="badge-option" data-badge="check">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="badge-option" data-badge="camera">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                                <div class="badge-option" data-badge="music">
+                                    <i class="fas fa-music"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <section class="facebook-preview-section">
+                        <h2 class="section-title">Pratinjau Postingan</h2>
+                        
+                        <div class="facebook-preview-container">
+                            <div class="facebook-post" id="facebookPostPreview">
+                                <!-- Preview akan diisi oleh JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="download-section">
+                            <button id="facebookDownloadBtn" class="download-btn">
+                                <i class="fas fa-download"></i> Download Postingan
+                            </button>
+                        </div>
+                    </section>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button id="facebookBackBtn" class="btn-back">
+                        <i class="fas fa-arrow-left"></i> Kembali ke Menu Utama
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>Fake Sosmed By Kenshi Dizz</p>
+    </footer>
+
+    <!-- Libraries -->
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+    <script>
+        // Badge data untuk Twitter
+        const twitterBadges = [
+            { id: 1, color: 'badge-blue', icon: '✓', name: 'Verified' },
+            { id: 2, color: 'badge-blue', icon: '★', name: 'Star' },
+            { id: 3, color: 'badge-gold', icon: '👑', name: 'Crown' },
+            { id: 4, color: 'badge-red', icon: '❤️', name: 'Heart' },
+            { id: 5, color: 'badge-green', icon: '✓', name: 'Green Check' },
+            { id: 6, color: 'badge-purple', icon: '⚡', name: 'Flash' },
+            { id: 7, color: 'badge-cyan', icon: '🔷', name: 'Blue Diamond' },
+            { id: 8, color: 'badge-orange', icon: '🔥', name: 'Fire' },
+            { id: 9, color: 'badge-pink', icon: '⭐', name: 'Pink Star' },
+            { id: 10, color: 'badge-silver', icon: '⚪', name: 'Silver' },
+            { id: 11, color: 'badge-black', icon: '⚫', name: 'Black' },
+            { id: 12, color: 'badge-blue', icon: '🔵', name: 'Blue Circle' },
+            { id: 13, color: 'badge-red', icon: '🔴', name: 'Red Circle' },
+            { id: 14, color: 'badge-green', icon: '🟢', name: 'Green Circle' },
+            { id: 15, color: 'badge-gold', icon: '🟡', name: 'Gold Circle' },
+            { id: 16, color: 'badge-purple', icon: '🟣', name: 'Purple Circle' },
+            { id: 17, color: 'badge-cyan', icon: '💎', name: 'Diamond' },
+            { id: 18, color: 'badge-orange', icon: '🎖️', name: 'Medal' },
+            { id: 19, color: 'badge-pink', icon: '🌸', name: 'Flower' },
+            { id: 20, color: 'badge-silver', icon: '🛡️', name: 'Shield' },
+            { id: 21, color: 'badge-black', icon: '⚔️', name: 'Sword' },
+            { id: 22, color: 'badge-blue', icon: '🌊', name: 'Wave' },
+            { id: 23, color: 'badge-red', icon: '🌋', name: 'Volcano' },
+            { id: 24, color: 'badge-green', icon: '🌿', name: 'Leaf' }
+        ];
+
+        let selectedTwitterBadge = twitterBadges[0];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("DOM loaded, initializing application...");
+            
+            // Video element
+            const video = document.getElementById('fakeVideo');
+            video.innerHTML = `
+                <source src="FAKE.MP4" type="video/mp4">
+                Your browser does not support the video tag.
+            `;
+
+            // Elements
+            const openMenuBtn = document.getElementById('openMenuBtn');
+            const socialMenu = document.getElementById('socialMenu');
+            const socialCards = document.querySelectorAll('.social-card');
+
+            console.log("Elements found:", {
+                openMenuBtn: !!openMenuBtn,
+                socialMenu: !!socialMenu,
+                socialCards: socialCards.length
+            });
+
+            // ========== FIXED: Open menu button click event ==========
+            if (openMenuBtn) {
+                openMenuBtn.addEventListener('click', function() {
+                    console.log("Open menu button clicked");
+                    document.querySelector('.video-overlay').style.opacity = '0';
+                    setTimeout(() => {
+                        if (socialMenu) {
+                            socialMenu.classList.add('active');
+                            console.log("Social menu activated");
+                        }
+                    }, 300);
+                    setTimeout(() => {
+                        if (socialMenu) {
+                            socialMenu.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }, 500);
+                });
+            } else {
+                console.error("Open menu button not found!");
+            }
+
+            // ========== FIXED: Social card click events ==========
+            if (socialCards.length > 0) {
+                socialCards.forEach(card => {
+                    card.addEventListener('click', function() {
+                        const platform = this.getAttribute('data-platform');
+                        console.log("Selected platform:", platform);
+                        
+                        if (socialMenu) {
+                            socialMenu.classList.remove('active');
+                        }
+                        
+                        document.querySelectorAll('.generator-page').forEach(page => {
+                            page.classList.remove('active');
+                        });
+                        
+                        let pageId = '';
+                        switch(platform) {
+                            case 'threads':
+                                pageId = 'threadsGeneratorPage';
+                                break;
+                            case 'instagram':
+                                pageId = 'instagramGeneratorPage';
+                                break;
+                            case 'whatsapp':
+                                pageId = 'whatsappGeneratorPage';
+                                break;
+                            case 'twitter':
+                                pageId = 'twitterGeneratorPage';
+                                break;
+                            case 'facebook':
+                                pageId = 'facebookGeneratorPage';
+                                break;
+                        }
+                        
+                        const pageElement = document.getElementById(pageId);
+                        if (pageElement) {
+                            pageElement.classList.add('active');
+                            setTimeout(() => {
+                                pageElement.scrollIntoView({ behavior: 'smooth' });
+                            }, 300);
+                        }
+                    });
+                });
+            } else {
+                console.error("Social cards not found!");
+            }
+
+            // ========== FIXED: Back buttons for all generator pages ==========
+            const backButtons = [
+                'threadsBackBtn',
+                'instagramBackBtn',
+                'whatsappBackBtn',
+                'twitterBackBtn',
+                'facebookBackBtn'
+            ];
+            
+            backButtons.forEach(btnId => {
+                const btn = document.getElementById(btnId);
+                if (btn) {
+                    btn.addEventListener('click', function() {
+                        document.querySelectorAll('.generator-page').forEach(page => {
+                            page.classList.remove('active');
+                        });
+                        if (socialMenu) {
+                            socialMenu.classList.add('active');
+                            setTimeout(() => {
+                                socialMenu.scrollIntoView({ behavior: 'smooth' });
+                            }, 300);
+                        }
+                    });
+                }
+            });
+
+            // ========== Initialize all generators ==========
+            initializeThreadsGenerator();
+            initializeInstagramGenerator();
+            initializeWhatsappGenerator();
+            initializeTwitterGenerator();
+            initializeFacebookGenerator();
+
+            // Add interactive effects to social cards
+            socialCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    const icon = this.querySelector('.social-icon i');
+                    if (icon) {
+                        icon.style.transform = 'scale(1.2)';
+                        icon.style.transition = 'transform 0.3s ease';
+                    }
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    const icon = this.querySelector('.social-icon i');
+                    if (icon) {
+                        icon.style.transform = 'scale(1)';
+                    }
+                });
+            });
+
+            console.log("Application initialized successfully!");
+        });
+
+        // ========== Twitter Badge Selector ==========
+        function initializeTwitterBadgeSelector() {
+            const container = document.getElementById('twitterBadgeSelector');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            twitterBadges.forEach(badge => {
+                const badgeEl = document.createElement('div');
+                badgeEl.className = `badge-option ${badge.color}`;
+                badgeEl.innerHTML = badge.icon;
+                badgeEl.title = badge.name;
+                badgeEl.dataset.id = badge.id;
+                
+                if (badge.id === 1) {
+                    badgeEl.classList.add('selected');
+                }
+                
+                badgeEl.addEventListener('click', () => {
+                    document.querySelectorAll('#twitterBadgeSelector .badge-option').forEach(el => {
+                        el.classList.remove('selected');
+                    });
+                    badgeEl.classList.add('selected');
+                    selectedTwitterBadge = badge;
+                    updateTwitterPreviewBadge();
+                });
+                
+                container.appendChild(badgeEl);
+            });
+        }
+
+        function updateTwitterPreviewBadge() {
+            const badgeEl = document.getElementById('twitterPreviewBadge');
+            if (badgeEl) {
+                badgeEl.className = `twitter-badge ${selectedTwitterBadge.color}`;
+                badgeEl.innerHTML = selectedTwitterBadge.icon;
+            }
+        }
+
+        // ========== THREADS GENERATOR ==========
+        function initializeThreadsGenerator() {
+            const elements = [
+                'threadsName', 'threadsAvatar', 'threadsText', 'threadsLikes',
+                'threadsComments', 'threadsShares', 'threadsTime'
+            ];
+            
+            elements.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.addEventListener('input', updateThreadsPreview);
+                }
+            });
+            
+            document.getElementById('threadsGenerateBtn')?.addEventListener('click', generateThreads);
+            document.getElementById('threadsResetBtn')?.addEventListener('click', resetThreadsForm);
+            document.getElementById('threadsDownloadBtn')?.addEventListener('click', () => downloadContent('threads'));
+            
+            updateThreadsPreview();
+        }
+
+        function updateThreadsPreview() {
+            const username = document.getElementById('threadsUsername')?.value.trim() || 'kenshidizz';
+            const name = document.getElementById('threadsName')?.value.trim();
+            const avatar = document.getElementById('threadsAvatar')?.value.trim();
+            const text = document.getElementById('threadsText')?.value.trim();
+            const likes = document.getElementById('threadsLikes')?.value.trim();
+            const comments = document.getElementById('threadsComments')?.value.trim();
+            const shares = document.getElementById('threadsShares')?.value.trim();
+            const time = document.getElementById('threadsTime')?.value.trim();
+            
+            const avatarPreview = document.getElementById('threadsAvatarPreview');
+            if (avatarPreview) {
+                if (avatar) {
+                    avatarPreview.style.backgroundImage = `url('${avatar}')`;
+                    avatarPreview.style.backgroundSize = 'cover';
+                    avatarPreview.textContent = '';
+                } else {
+                    avatarPreview.style.backgroundImage = 'none';
+                    const initial = (name || username).charAt(0).toUpperCase();
+                    avatarPreview.textContent = initial;
+                }
+            }
+            
+            if (document.getElementById('threadsNamePreview')) {
+                document.getElementById('threadsNamePreview').textContent = name || formatName(username) || 'User';
+                document.getElementById('threadsUsernamePreview').innerHTML = `@${username} · <span id="threadsTimePreview">${time || '2 jam'}</span>`;
+                document.getElementById('threadsContentPreview').textContent = text || 'Thread content will appear here...';
+                document.getElementById('threadsLikesPreview').textContent = likes || '24';
+                document.getElementById('threadsCommentsPreview').textContent = comments || '5';
+                document.getElementById('threadsSharesPreview').textContent = shares || '3';
+            }
+        }
+
+        function generateThreads() {
+            updateThreadsPreview();
+            
+            const successMessage = document.getElementById('threadsSuccessMessage');
+            if (successMessage) {
+                successMessage.style.display = 'block';
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        function resetThreadsForm() {
+            const elements = {
+                'threadsUsername': 'kenshidizz',
+                'threadsName': '',
+                'threadsAvatar': '',
+                'threadsText': 'Hai! Ini adalah contoh thread palsu yang dibuat dengan Threads Generator. Thread ini akan terlihat seperti thread asli di platform Threads dengan semua elemen yang diperlukan.',
+                'threadsLikes': '24',
+                'threadsComments': '5',
+                'threadsShares': '3',
+                'threadsTime': '2 jam'
+            };
+            
+            for (const [id, value] of Object.entries(elements)) {
+                const element = document.getElementById(id);
+                if (element) element.value = value;
+            }
+            
+            const errorMessage = document.getElementById('threadsErrorMessage');
+            const successMessage = document.getElementById('threadsSuccessMessage');
+            if (errorMessage) errorMessage.style.display = 'none';
+            if (successMessage) successMessage.style.display = 'none';
+            
+            updateThreadsPreview();
+        }
+
+        // ========== INSTAGRAM GENERATOR ==========
+        function initializeInstagramGenerator() {
+            const elements = [
+                'instagramName', 'instagramAvatar', 'instagramCaption', 'instagramLikes',
+                'instagramComments', 'instagramTime', 'instagramLocation', 'instagramImageUrl'
+            ];
+            
+            elements.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.addEventListener('input', updateInstagramPreview);
+                }
+            });
+            
+            document.getElementById('instagramGenerateBtn')?.addEventListener('click', generateInstagram);
+            document.getElementById('instagramResetBtn')?.addEventListener('click', resetInstagramForm);
+            document.getElementById('instagramDownloadBtn')?.addEventListener('click', () => downloadContent('instagram'));
+            document.getElementById('instagramLikeIcon')?.addEventListener('click', toggleInstagramLike);
+            
+            updateInstagramPreview();
+        }
+
+        function updateInstagramPreview() {
+            const username = document.getElementById('instagramUsername')?.value.trim() || 'kenshidizz';
+            const name = document.getElementById('instagramName')?.value.trim();
+            const avatar = document.getElementById('instagramAvatar')?.value.trim();
+            const caption = document.getElementById('instagramCaption')?.value.trim();
+            const likes = document.getElementById('instagramLikes')?.value.trim();
+            const comments = document.getElementById('instagramComments')?.value.trim();
+            const time = document.getElementById('instagramTime')?.value.trim();
+            const location = document.getElementById('instagramLocation')?.value.trim();
+            const imageUrl = document.getElementById('instagramImageUrl')?.value.trim();
+            
+            const avatarPreview = document.getElementById('instagramAvatarPreview');
+            if (avatarPreview) {
+                if (avatar) {
+                    avatarPreview.style.backgroundImage = `url('${avatar}')`;
+                    avatarPreview.style.backgroundSize = 'cover';
+                    avatarPreview.textContent = '';
+                } else {
+                    avatarPreview.style.backgroundImage = 'none';
+                    const initial = (name || username).charAt(0).toUpperCase();
+                    avatarPreview.textContent = initial;
+                }
+            }
+            
+            if (document.getElementById('instagramLocationPreview')) {
+                document.getElementById('instagramLocationPreview').textContent = location || "Tokyo, Japan";
+                document.getElementById('instagramNamePreview').textContent = name || formatName(username) || "User";
+                document.getElementById('instagramCaptionUsername').textContent = username || "user";
+                document.getElementById('instagramCaptionPreview').textContent = caption || "Ini adalah contoh postingan Instagram palsu yang dibuat dengan Fake Instagram Generator!";
+                
+                const imagePreview = document.getElementById('instagramImagePreview');
+                const imagePlaceholder = document.getElementById('instagramImagePlaceholder');
+                if (imagePreview && imagePlaceholder) {
+                    if (imageUrl) {
+                        imagePreview.style.backgroundImage = `url('${imageUrl}')`;
+                        imagePlaceholder.style.display = 'none';
+                    } else {
+                        imagePreview.style.backgroundImage = '';
+                        imagePlaceholder.style.display = 'block';
+                    }
+                }
+                
+                document.getElementById('instagramLikesPreview').textContent = (likes || "1.234") + ' suka';
+                document.getElementById('instagramTimePreview').textContent = time || "2 HARI YANG LALU";
+            }
+        }
+
+        function generateInstagram() {
+            updateInstagramPreview();
+            
+            const successMessage = document.getElementById('instagramSuccessMessage');
+            if (successMessage) {
+                successMessage.style.display = 'block';
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        function resetInstagramForm() {
+            const elements = {
+                'instagramUsername': 'kenshidizz',
+                'instagramName': '',
+                'instagramLocation': 'Tokyo, Japan',
+                'instagramAvatar': '',
+                'instagramImageUrl': '',
+                'instagramCaption': 'Ini adalah contoh postingan Instagram palsu yang dibuat dengan Fake Instagram Generator!',
+                'instagramLikes': '1.234',
+                'instagramComments': '56',
+                'instagramTime': '2 HARI YANG LALU'
+            };
+            
+            for (const [id, value] of Object.entries(elements)) {
+                const element = document.getElementById(id);
+                if (element) element.value = value;
+            }
+            
+            const errorMessage = document.getElementById('instagramErrorMessage');
+            const successMessage = document.getElementById('instagramSuccessMessage');
+            if (errorMessage) errorMessage.style.display = 'none';
+            if (successMessage) successMessage.style.display = 'none';
+            
+            const likeIcon = document.getElementById('instagramLikeIcon');
+            if (likeIcon) {
+                likeIcon.classList.remove('fas');
+                likeIcon.classList.add('far');
+                likeIcon.style.color = '#262626';
+            }
+            
+            updateInstagramPreview();
+        }
+
+        function toggleInstagramLike() {
+            const likeIcon = document.getElementById('instagramLikeIcon');
+            if (likeIcon) {
+                if (likeIcon.classList.contains('fas')) {
+                    likeIcon.classList.remove('fas');
+                    likeIcon.classList.add('far');
+                    likeIcon.style.color = '#262626';
+                } else {
+                    likeIcon.classList.remove('far');
+                    likeIcon.classList.add('fas');
+                    likeIcon.style.color = '#ed4956';
+                }
+            }
+        }
+
+        // ========== WHATSAPP GENERATOR ==========
+        function initializeWhatsappGenerator() {
+            // WhatsApp example data
+            const whatsappExampleData = [
+                {
+                    name: "Sarah Johnson",
+                    profilePic: "https://images.unsplash.com/photo-1494790108755-2616b786d4d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80",
+                    statusImage: "https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                    time: "19:45",
+                    viewers: "32"
+                },
+                {
+                    name: "Budi Setiawan",
+                    profilePic: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80",
+                    statusImage: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                    time: "14:20",
+                    viewers: "24"
+                },
+                {
+                    name: "Maya Indah",
+                    profilePic: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80",
+                    statusImage: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                    time: "21:15",
+                    viewers: "45"
+                }
+            ];
+            
+            let whatsappExampleIndex = 0;
+            
+            // Set current time as default
+            const now = new Date();
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            const timeInput = document.getElementById('whatsappStatusTime');
+            if (timeInput) {
+                timeInput.value = `${hours}:${minutes}`;
+            }
+            
+            // Event listeners
+            document.getElementById('whatsappUpdateBtn')?.addEventListener('click', updateWhatsappPreview);
+            document.getElementById('whatsappExampleBtn')?.addEventListener('click', function() {
+                const example = whatsappExampleData[whatsappExampleIndex];
+                document.getElementById('whatsappName').value = example.name;
+                document.getElementById('whatsappProfilePic').value = example.profilePic;
+                document.getElementById('whatsappStatusImage').value = example.statusImage;
+                document.getElementById('whatsappStatusTime').value = example.time;
+                document.getElementById('whatsappViewersCount').value = example.viewers;
+                
+                updateWhatsappPreview();
+                whatsappExampleIndex = (whatsappExampleIndex + 1) % whatsappExampleData.length;
+            });
+            
+            document.getElementById('whatsappDownloadBtn')?.addEventListener('click', () => downloadContent('whatsapp'));
+            
+            // Update on input change
+            const whatsappInputs = document.querySelectorAll('.whatsapp-form-control');
+            whatsappInputs.forEach(input => {
+                input.addEventListener('input', updateWhatsappPreview);
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        updateWhatsappPreview();
+                    }
+                });
+            });
+            
+            // Initial preview
+            updateWhatsappPreview();
+        }
+
+        function updateWhatsappPreview() {
+            const name = document.getElementById('whatsappName')?.value || 'Nama Pengguna';
+            const profilePic = document.getElementById('whatsappProfilePic')?.value.trim();
+            const statusImage = document.getElementById('whatsappStatusImage')?.value.trim();
+            const time = document.getElementById('whatsappStatusTime')?.value || '17:30';
+            const viewers = document.getElementById('whatsappViewersCount')?.value || '15';
+            
+            const previewName = document.getElementById('whatsappPreviewName');
+            const previewProfilePic = document.getElementById('whatsappPreviewProfilePic');
+            const previewStatusImage = document.getElementById('whatsappPreviewStatusImage');
+            const previewTime = document.getElementById('whatsappPreviewTime');
+            const previewViewers = document.getElementById('whatsappPreviewViewers');
+            const statusBox = document.querySelector('.whatsapp-status-box');
+            
+            if (previewName) previewName.textContent = name;
+            
+            if (previewProfilePic) {
+                if (profilePic) {
+                    previewProfilePic.src = profilePic;
+                } else {
+                    previewProfilePic.src = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80';
+                }
+            }
+            
+            if (previewStatusImage && statusBox) {
+                if (statusImage) {
+                    previewStatusImage.src = statusImage;
+                    previewStatusImage.style.display = 'block';
+                    
+                    const img = new Image();
+                    img.onload = function() {
+                        const aspectRatio = this.width / this.height;
+                        if (aspectRatio > 1) {
+                            statusBox.style.alignItems = 'center';
+                            statusBox.style.justifyContent = 'center';
+                        } else {
+                            statusBox.style.alignItems = 'flex-start';
+                            statusBox.style.justifyContent = 'center';
+                        }
+                    };
+                    img.src = statusImage;
+                } else {
+                    previewStatusImage.style.display = 'none';
+                }
+            }
+            
+            if (previewTime) previewTime.textContent = time;
+            if (previewViewers) previewViewers.textContent = viewers;
+            
+            // Show success notification
+            const notification = document.createElement('div');
+            notification.textContent = 'Status diperbarui!';
+            notification.style.cssText = 'position:fixed; top:20px; right:20px; background:#4CAF50; color:white; padding:8px 15px; border-radius:5px; z-index:1000; font-size:0.85rem;';
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 2000);
+        }
+
+        // ========== TWITTER GENERATOR ==========
+        function initializeTwitterGenerator() {
+            // Initialize badge selector
+            initializeTwitterBadgeSelector();
+            
+            // Event listeners for input changes
+            const twitterInputs = [
+                'twitterName', 'twitterUsername', 'twitterPhotoUrl', 'twitterDate',
+                'twitterTime', 'twitterTweetText', 'twitterLikes', 'twitterQuotes', 'twitterRetweets',
+                'twitterFontStyle', 'twitterBgColor'
+            ];
+            
+            twitterInputs.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.addEventListener('input', generateTwitter);
+                    element.addEventListener('change', generateTwitter);
+                }
+            });
+            
+            // Event listeners for buttons
+            document.getElementById('twitterGenerateBtn')?.addEventListener('click', generateTwitter);
+            document.getElementById('twitterResetBtn')?.addEventListener('click', resetTwitterForm);
+            document.getElementById('twitterDownloadBtn')?.addEventListener('click', () => downloadContent('twitter'));
+            
+            // Initial generation
+            generateTwitter();
+        }
+
+        function generateTwitter() {
+            const name = document.getElementById('twitterName')?.value || "Kenshi Dizz";
+            const username = document.getElementById('twitterUsername')?.value || "@kenshidizz";
+            const photoUrl = document.getElementById('twitterPhotoUrl')?.value || "https://i.pravatar.cc/150?img=68";
+            const date = document.getElementById('twitterDate')?.value || "15 Juli 2023";
+            const time = document.getElementById('twitterTime')?.value || "14:30";
+            const tweetText = document.getElementById('twitterTweetText')?.value || "Halo wok! Ini adalah contoh tweet...";
+            const likes = document.getElementById('twitterLikes')?.value || "150";
+            const quotes = document.getElementById('twitterQuotes')?.value || "25";
+            const retweets = document.getElementById('twitterRetweets')?.value || "75";
+            
+            // Get settings
+            const fontStyle = document.getElementById('twitterFontStyle')?.value;
+            const bgColor = document.getElementById('twitterBgColor')?.value;
+            
+            // Update preview
+            if (document.getElementById('twitterPreviewName')) {
+                document.getElementById('twitterPreviewName').innerHTML = `${name} <span class="twitter-badge ${selectedTwitterBadge.color}" id="twitterPreviewBadge">${selectedTwitterBadge.icon}</span>`;
+                document.getElementById('twitterPreviewUsername').textContent = username;
+                document.getElementById('twitterPreviewProfilePic').src = photoUrl;
+                document.getElementById('twitterPreviewDate').textContent = `${date} · ${time}`;
+                document.getElementById('twitterPreviewText').textContent = tweetText;
+                document.getElementById('twitterPreviewLikes').textContent = formatNumber(likes);
+                document.getElementById('twitterPreviewQuotes').textContent = formatNumber(quotes);
+                document.getElementById('twitterPreviewRetweets').textContent = formatNumber(retweets);
+                document.getElementById('twitterPreviewReplies').textContent = formatNumber(45);
+                
+                // Apply settings
+                const tweetPreview = document.getElementById('twitterPreview');
+                if (tweetPreview) {
+                    tweetPreview.style.fontFamily = fontStyle;
+                    tweetPreview.style.backgroundColor = bgColor;
+                    
+                    // Add animation effect
+                    tweetPreview.style.transform = 'scale(1.02)';
+                    setTimeout(() => {
+                        tweetPreview.style.transform = 'scale(1)';
+                    }, 200);
+                }
+            }
+        }
+
+        function resetTwitterForm() {
+            const elements = {
+                'twitterName': 'Kenshi Dizz',
+                'twitterUsername': '@kenshidizz',
+                'twitterPhotoUrl': 'https://i.pravatar.cc/150?img=68',
+                'twitterDate': '15 Juli 2023',
+                'twitterTime': '14:30',
+                'twitterTweetText': 'Halo wok! Ini adalah contoh tweet yang dihasilkan dari Tweet Generator. Bisa kanss wok! 🚀✨',
+                'twitterLikes': '150',
+                'twitterQuotes': '25',
+                'twitterRetweets': '75',
+                'twitterFontStyle': "'Roboto', sans-serif",
+                'twitterBgColor': '#15202b'
+            };
+            
+            for (const [id, value] of Object.entries(elements)) {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.value = value;
+                    if (element.tagName === 'SELECT') {
+                        element.dispatchEvent(new Event('change'));
+                    }
+                }
+            }
+            
+            // Reset badge to default
+            const badgeOptions = document.querySelectorAll('#twitterBadgeSelector .badge-option');
+            badgeOptions.forEach(el => el.classList.remove('selected'));
+            if (badgeOptions.length > 0) {
+                badgeOptions[0].classList.add('selected');
+                selectedTwitterBadge = twitterBadges[0];
+            }
+            
+            generateTwitter();
+        }
+
+        // ========== FACEBOOK GENERATOR ==========
+        function initializeFacebookGenerator() {
+            // Color options
+            const colorOptions = document.querySelectorAll('.color-option');
+            colorOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    colorOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    updateFacebookPreview();
+                });
+            });
+            
+            // Badge options
+            const badgeOptions = document.querySelectorAll('.badge-option');
+            badgeOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    badgeOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    updateFacebookPreview();
+                });
+            });
+            
+            // Input event listeners
+            const facebookInputs = [
+                'facebookName', 'facebookPhotoUrl', 'facebookPostImageUrl', 'facebookPostText',
+                'facebookPostDate', 'facebookPostTime', 'facebookLikes', 'facebookComments', 'facebookShares'
+            ];
+            
+            facebookInputs.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.addEventListener('input', updateFacebookPreview);
+                }
+            });
+            
+            // Download button
+            document.getElementById('facebookDownloadBtn')?.addEventListener('click', () => downloadContent('facebook'));
+            
+            // Initial preview
+            updateFacebookPreview();
+        }
+
+        function updateFacebookPreview() {
+            const name = document.getElementById('facebookName')?.value || "Nama Pengguna";
+            const photoUrl = document.getElementById('facebookPhotoUrl')?.value || "https://i.pravatar.cc/150?img=5";
+            const postImageUrl = document.getElementById('facebookPostImageUrl')?.value || "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80";
+            const postText = document.getElementById('facebookPostText')?.value || "Tidak ada teks yang dimasukkan.";
+            const postDate = document.getElementById('facebookPostDate')?.value || "30 Desember 2024";
+            const postTime = document.getElementById('facebookPostTime')?.value || "14:30";
+            const likes = document.getElementById('facebookLikes')?.value || "0";
+            const comments = document.getElementById('facebookComments')?.value || "0";
+            const shares = document.getElementById('facebookShares')?.value || "0";
+            
+            // Get selected color and badge
+            const selectedColor = document.querySelector('.color-option.active')?.getAttribute('data-color') || "#1877f2";
+            const selectedBadge = document.querySelector('.badge-option.active')?.getAttribute('data-badge') || "facebook";
+            
+            // Determine badge icon
+            let badgeIcon = "";
+            switch(selectedBadge) {
+                case 'facebook':
+                    badgeIcon = '<i class="fab fa-facebook"></i>';
+                    break;
+                case 'verified':
+                    badgeIcon = '<i class="fas fa-check-circle"></i>';
+                    break;
+                case 'star':
+                    badgeIcon = '<i class="fas fa-star"></i>';
+                    break;
+                case 'crown':
+                    badgeIcon = '<i class="fas fa-crown"></i>';
+                    break;
+                case 'fire':
+                    badgeIcon = '<i class="fas fa-fire"></i>';
+                    break;
+                case 'heart':
+                    badgeIcon = '<i class="fas fa-heart"></i>';
+                    break;
+                case 'trophy':
+                    badgeIcon = '<i class="fas fa-trophy"></i>';
+                    break;
+                case 'shield':
+                    badgeIcon = '<i class="fas fa-shield-alt"></i>';
+                    break;
+                case 'bolt':
+                    badgeIcon = '<i class="fas fa-bolt"></i>';
+                    break;
+                case 'flag':
+                    badgeIcon = '<i class="fas fa-flag"></i>';
+                    break;
+                case 'gem':
+                    badgeIcon = '<i class="fas fa-gem"></i>';
+                    break;
+                case 'award':
+                    badgeIcon = '<i class="fas fa-award"></i>';
+                    break;
+                case 'check':
+                    badgeIcon = '<i class="fas fa-check"></i>';
+                    break;
+                case 'camera':
+                    badgeIcon = '<i class="fas fa-camera"></i>';
+                    break;
+                case 'music':
+                    badgeIcon = '<i class="fas fa-music"></i>';
+                    break;
+                default:
+                    badgeIcon = '<i class="fab fa-facebook"></i>';
+            }
+            
+            // Format numbers
+            const formatNumber = (num) => {
+                const n = parseInt(num);
+                if (n >= 1000000) {
+                    return (n / 1000000).toFixed(1) + ' jt';
+                } else if (n >= 1000) {
+                    return (n / 1000).toFixed(1) + ' rb';
+                }
+                return n.toString();
+            };
+            
+            // Create HTML for preview
+            const previewHTML = `
+                <div class="facebook-post-header">
+                    <img src="${photoUrl}" alt="Foto Profil" class="facebook-profile-img" onerror="this.src='https://i.pravatar.cc/150?img=5'">
+                    <div class="facebook-profile-info">
+                        <div class="facebook-profile-name">
+                            ${name}
+                            <span class="facebook-badge-icon" style="color: ${selectedColor}">${badgeIcon}</span>
+                        </div>
+                        <div class="facebook-post-meta">
+                            <span class="facebook-post-time">
+                                <span>${postDate} • ${postTime}</span>
+                                <i class="fas fa-globe-americas"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <i class="fas fa-ellipsis-h" style="color: #65676b; font-size: 1.1rem; cursor: pointer;"></i>
+                </div>
+                
+                <div class="facebook-post-content">
+                    <p class="facebook-post-text">${postText}</p>
+                    <img src="${postImageUrl}" alt="Gambar Posting" class="facebook-post-image" onerror="this.style.display='none'">
+                </div>
+                
+                <div class="facebook-post-stats">
+                    <div>
+                        <span style="font-weight: bold; color: ${selectedColor}">${formatNumber(likes)}</span> Suka • 
+                        <span style="font-weight: bold; color: ${selectedColor}">${formatNumber(comments)}</span> Komentar • 
+                        <span style="font-weight: bold; color: ${selectedColor}">${formatNumber(shares)}</span> Bagikan
+                    </div>
+                </div>
+                
+                <div class="facebook-post-actions">
+                    <div class="facebook-post-action" style="color: ${selectedColor}">
+                        <i class="fas fa-thumbs-up facebook-like-icon" style="color: ${selectedColor}"></i>
+                        <span>Suka</span>
+                    </div>
+                    <div class="facebook-post-action" style="color: ${selectedColor}">
+                        <i class="fas fa-comment facebook-comment-icon" style="color: ${selectedColor}"></i>
+                        <span>Komentar</span>
+                    </div>
+                    <div class="facebook-post-action" style="color: ${selectedColor}">
+                        <i class="fas fa-share facebook-share-icon" style="color: ${selectedColor}"></i>
+                        <span>Bagikan</span>
+                    </div>
+                </div>
+            `;
+            
+            // Insert HTML into preview
+            const previewContainer = document.getElementById('facebookPostPreview');
+            if (previewContainer) {
+                previewContainer.innerHTML = previewHTML;
+            }
+        }
+
+        // ========== DOWNLOAD FUNCTIONALITY ==========
+        async function downloadContent(platform) {
+            const downloadBtn = document.getElementById(`${platform}DownloadBtn`);
+            if (!downloadBtn) return;
+            
+            const originalText = downloadBtn.innerHTML;
+            downloadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+            downloadBtn.disabled = true;
+            
+            try {
+                // Generate screenshot using html2canvas
+                let previewElement;
+                let fileName = '';
+                
+                // Generate file name based on platform and content
+                switch(platform) {
+                    case 'threads':
+                        previewElement = document.getElementById('threadsPreview');
+                        const threadsName = document.getElementById('threadsName')?.value || 'threads';
+                        fileName = `FakeThreads_${sanitizeFilename(threadsName)}_${generateRandomString()}.png`;
+                        break;
+                    case 'instagram':
+                        previewElement = document.getElementById('instagramPreview');
+                        const instaName = document.getElementById('instagramName')?.value || 'instagram';
+                        fileName = `FakeInstagram_${sanitizeFilename(instaName)}_${generateRandomString()}.png`;
+                        break;
+                    case 'whatsapp':
+                        previewElement = document.querySelector('.whatsapp-preview-container');
+                        const whatsappName = document.getElementById('whatsappName')?.value || 'whatsapp';
+                        fileName = `FakeWhatsApp_${sanitizeFilename(whatsappName)}_${generateRandomString()}.png`;
+                        break;
+                    case 'twitter':
+                        previewElement = document.getElementById('twitterPreview');
+                        const twitterName = document.getElementById('twitterName')?.value || 'twitter';
+                        fileName = `FakeTwitter_${sanitizeFilename(twitterName)}_${generateRandomString()}.png`;
+                        break;
+                    case 'facebook':
+                        previewElement = document.querySelector('.facebook-preview-container');
+                        const facebookName = document.getElementById('facebookName')?.value || 'facebook';
+                        fileName = `FakeFacebook_${sanitizeFilename(facebookName)}_${generateRandomString()}.png`;
+                        break;
+                }
+                
+                if (!previewElement) {
+                    throw new Error('Preview element not found');
+                }
+                
+                // Create canvas from preview
+                const canvas = await html2canvas(previewElement, {
+                    backgroundColor: null,
+                    scale: 2,
+                    useCORS: true,
+                    logging: false,
+                    allowTaint: true
+                });
+                
+                // Convert canvas to blob
+                canvas.toBlob((blob) => {
+                    if (!blob) {
+                        throw new Error('Failed to create image blob');
+                    }
+                    
+                    // Create download link
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = fileName;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(url);
+                    
+                    // Show success message
+                    showNotification(`Gambar berhasil diunduh sebagai: ${fileName}`, 'success');
+                    
+                    // Restore button
+                    downloadBtn.innerHTML = originalText;
+                    downloadBtn.disabled = false;
+                    
+                }, 'image/png');
+                
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('Gagal membuat gambar. Coba lagi.', 'error');
+                
+                // Restore button
+                downloadBtn.innerHTML = originalText;
+                downloadBtn.disabled = false;
+            }
+        }
+
+        // ========== HELPER FUNCTIONS ==========
+        function formatName(username) {
+            if (!username) return "User";
+            const nameParts = username.replace(/[^a-zA-Z0-9]/g, ' ').split(' ');
+            const formattedName = nameParts.map(part => {
+                return part.charAt(0).toUpperCase() + part.slice(1).toLowerCase();
+            }).join(' ');
+            return formattedName || username;
+        }
+
+        function formatNumber(num) {
+            num = parseInt(num);
+            if (num >= 1000000) return (num / 1000000).toFixed(1) + 'Jt';
+            if (num >= 1000) return (num / 1000).toFixed(1) + 'Rb';
+            return num.toString();
+        }
+
+        function generateRandomString() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let result = '';
+            for (let i = 0; i < 6; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+
+        function sanitizeFilename(filename) {
+            return filename
+                .replace(/[^a-z0-9]/gi, '_')
+                .toLowerCase()
+                .substring(0, 20);
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#0088cc' : '#ff416c'};
+                color: white;
+                padding: 12px 20px;
+                border-radius: 8px;
+                z-index: 1000;
+                font-size: 0.9rem;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                animation: slideIn 0.3s ease;
+            `;
+            
+            // Add animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from {
+                        transform: translateX(100%);
+                        opacity: 0;
+                    }
+                    to {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                    document.head.removeChild(style);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
